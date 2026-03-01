@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPG to PNG Converter - 100% Free & Online</title>
+    <meta name="description" content="Fast, free JPG to PNG batch converter (20 images) with no quality loss. Supports transparency, UPNG optimization, and no watermarks. 100% private local processing.">
+    <link rel="canonical" href="https://convertpixels.org/jpg-to-png">
+
+    <!-- Open Graph (Facebook, LinkedIn, Discord, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://convertpixels.org/jpg-to-png">
+    <meta property="og:title" content="Free JPG to PNG Converter | Batch Convert 20 Images Instantly">
+    <meta property="og:description" content="No watermarks, no quality loss. 100% private local processing. Free & instant.">
+    <meta property="og:image" content="https://convertpixels.org/jpg-to-png/og-jpg-to-png.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ConvertPixels - Free batch JPG to PNG converter with visual preview">
+    <meta property="og:site_name" content="ConvertPixels">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free JPG to PNG Converter | Batch Convert 20 Images Instantly">
+    <meta name="twitter:description" content="No watermarks, no quality loss. 100% private local processing. Free & instant.">
+    <meta name="twitter:image" content="https://convertpixels.org/jpg-to-png/og-jpg-to-png.jpg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="prefetch" href="upng.js">
+    <link rel="prefetch" href="pako.js">
+
+    <link rel="shortcut icon" href="/favicons/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicons/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicons/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-icon-180x180.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="/favicons/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="/favicons/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="/favicons/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" href="/favicons/apple-icon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicons/android-icon-512x512.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicons/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="72x72" href="/favicons/android-icon-72x72.png">
+    <link rel="icon" type="image/png" sizes="36x36" href="/favicons/android-icon-36x36.png">
+    <meta name="msapplication-TileColor" content="#4fd1c5">
+    <meta name="msapplication-TileImage" content="/favicons/ms-icon-144x144.png">
+    <link rel="manifest" href="/favicons/manifest.json">
+    <meta name="theme-color" content="#4fd1c5">
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Free JPG to PNG Batch Converter",
+        "operatingSystem": "All",
+        "applicationCategory": "MultimediaApplication",
+        "description": "Convert JPG to PNG without further quality loss. Batch convert 20 images, add transparency support. 100% private browser processing, no watermarks.",
+        "url": "https://convertpixels.org/jpg-to-png",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Batch conversion (20 files)",
+          "No further quality loss",
+          "PNG format compatibility",
+          "Private browser processing",
+          "No watermarks",
+          "Free"
+        ],
+        "screenshot": "https://convertpixels.org/jpg-to-png/og-jpg-to-png.jpg"
+      }
+      </script>
+</head>
+<body>
+
+  <nav style="height: 70px;">
+    <a href="https://convertpixels.org" class="logo" aria-label="ConvertPixels Home">CONVERTPIXELS</a>
+    <div class="batch-status" style="min-width: 150px;">Batch Mode: 20/20 active</div>
+</nav>
+
+    <main>
+        <h1>Free JPG to PNG Batch Converter</h1>
+<p class="subtitle">Convert up to 20 images at once with <b>Pro Quality Settings</b>. 100% Free • No Watermarks • Private & Secure</p>
+        <button class="settings-collapse-btn" id="collapseBtn" title="Toggle settings" aria-label="Open conversion settings">
+          <span aria-hidden="true">⚙️</span>
+        </button>
+
+        <!-- Quality Toggle Section -->
+    <div class="quality-toggle-container collapsed" id="qualityToggleContainer">
+        <h2 class="quality-toggle-title">📊 PNG Quality Settings</h2>
+        <p class="quality-toggle-description">
+            Choose between Maximum Quality (Lossless) or Optimized Size. Maximum Quality preserves every pixel but results in much larger files, while Optimized uses smart compression to keep sizes small with near-perfect visuals.
+        </p>
+        
+        <div class="quality-toggle" id="qualityToggle">
+            <div class="quality-slider" id="qualitySlider"></div>
+            <div class="quality-option active" id="optionBest" data-quality="1.0" role="button" tabindex="0" aria-label="Set to Best Quality">
+              <span>✨ Best Quality</span>
+            </div>
+            <div class="quality-option inactive" id="optionOptimized" data-quality="0.8" role="button" tabindex="0" aria-label="Set to Optimized Size">
+              <span>⚡ Optimized Size</span>
+           </div>
+        </div>
+        <div class="quality-details" id="qualityDetails">
+            <div class="quality-detail-item">
+                <span class="quality-label">Current Setting:</span>
+                <span class="quality-value best" id="currentSetting">Best Quality (100%)</span>
+            </div>
+            <div class="quality-detail-item">
+                <span class="quality-label">File Size:</span>
+                <span class="quality-value" id="fileSizeEstimate">~85-95% of original</span>
+            </div>
+            <div class="quality-detail-item">
+                <span class="quality-label">Compression:</span>
+                <span class="quality-value" id="compressionLevel">Lossless</span>
+            </div>
+            <div class="quality-detail-item">
+                <span class="quality-label">Best For:</span>
+                <span class="quality-value" id="bestForUse">Print, Archiving, Professional Use</span>
+            </div>
+        </div>
+        
+        <p class="quality-tip">
+            💡 Tip: Use "Optimized Size" for web use and "Best Quality" for printing or archival purposes.
+        </p>
+    </div>
+        <!-- Upload Area -->
+        <div class="dropzone" id="dropzone">
+            <div class="badge-10k">10K READY</div>
+            <p class="dropzone-text" aria-live="polite">Click or drag image to convert</p>
+            <span class="dropzone-hint">You can upload up to 20 images at a time</span>
+        </div>
+
+        <div class="preview-section" id="previewSection">
+            <div class="preview-header">
+                <h3>Selected Files <span id="fileCount" class="file-count" aria-live="polite">(0)</span></h3>
+                <button id="clearAllBtn" class="clear-btn" aria-label="Clear all selected files">Clear All</button>
+            </div>
+            <div class="preview-grid" id="previewGrid" aria-live="polite"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-convert" id="convertBtn">Convert All</button>
+            <button class="btn-download" id="downloadBtn">Download All</button>
+        </div>
+    </main>
+
+    <!-- AFTER DOWNLOAD BUTTON, BEFORE FOOTER -->
+    <div class="seo-content-section">
+  
+        <h2 class="seo-main-heading">
+          <span class="emoji">⚡</span> Fast JPG to PNG Batch Converter <span class="emoji">⚡</span>
+        </h2>
+        
+        <div class="seo-card seo-what-is">
+          <h2 class="seo-subheading">
+            <span class="arrow">▸</span> Convert JPG to Transparent PNG in Seconds
+          </h2>
+          <p class="seo-paragraph">
+            ConvertPixels provides the fastest way to **change JPG to PNG** without losing quality. Our specialized engine is built for **batch processing**, allowing you to handle up to **20 images at once**. Whether you need to prepare assets for web design or high-quality printing, our **JPG to PNG converter** ensures pixel-perfect results instantly.
+          </p>
+        </div>
+        
+        <div class="seo-features">
+          <h3 class="seo-subheading center">
+            <span class="icon">🔧</span> Optimized for Batch Processing
+          </h3>
+          
+          <div class="features-grid">
+            <div class="feature-card">
+              <h4 class="feature-title">🚀 20-File Batch Limit</h4>
+              <p class="feature-desc">
+                Stop converting one by one. Upload up to **20 JPG files** simultaneously and watch them convert to PNG in a single click.
+              </p>
+            </div>
+            
+            <div class="feature-card feature-card-blue">
+              <h4 class="feature-title">🛡️ Secure Local Conversion</h4>
+              <p class="feature-desc">
+                Your photos stay on your device. We use **browser-based technology** to process your JPGs locally, so your data is never sent to a server.
+              </p>
+            </div>
+            
+            <div class="feature-card feature-card-green">
+              <h4 class="feature-title">💯 No Watermarks</h4>
+              <p class="feature-desc">
+                Get professional, clean PNG files every time. We never add watermarks or hidden fees to your converted images.
+              </p>
+            </div>
+          </div>
+        </div>
+    
+        <div class="seo-card seo-pro-settings" style="background: rgba(59, 130, 246, 0.05); border: 1px dashed var(--primary);">
+          <h3 class="seo-subheading">
+            <span class="icon">⚙️</span> Advanced Quality & Optimization
+          </h3>
+          <p class="seo-paragraph">
+            Need smaller files for the web? Our tool includes a **Pro Quality Slider** and **UPNG 256-color quantization**. You can choose between **High-Quality Lossless PNGs** for maximum detail or optimized **8-bit PNGs** to reduce file size by up to 70%—perfect for improving your site's loading speed.
+          </p>
+        </div>
+        
+        <div class="seo-card seo-how-to">
+          <h3 class="seo-subheading">
+            <span class="icon">📱</span> How to Batch Convert JPG to PNG
+          </h3>
+          
+          <div class="steps-container">
+            <div class="step">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h4 class="step-title">Select 20 JPGs</h4>
+                <p class="step-desc">Drag and drop your files into the upload zone. You can select up to 20 images for **batch conversion**. </p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number step-number-blue">2</div>
+              <div class="step-content">
+                <h4 class="step-title">Verify Previews</h4>
+                <p class="step-desc">Check your image thumbnails in the preview list before clicking the **Convert All** button.</p>
+              </div>
+            </div>
+            
+            <div class="step">
+              <div class="step-number step-number-green">3</div>
+              <div class="step-content">
+                <h4 class="step-title">Instant Download</h4>
+                <p class="step-desc">Once converted, your high-quality PNGs are ready. Download them all instantly to your device.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+    
+        <div class="seo-faq">
+          <h3 class="seo-subheading center">
+            <span class="icon">❓</span> FAQ: JPG to PNG Conversion
+          </h3>
+          
+          <div class="faq-container">
+            <div class="faq-item">
+              <h4 class="faq-question">Will I lose quality when converting JPG to PNG?</h4>
+              <p class="faq-answer">No. While JPG is lossy, PNG is a **lossless format**. Our tool preserves the original pixels of your JPG during the transition.</p>
+            </div>
+            
+            <div class="faq-item">
+              <h4 class="faq-question">What is the 256-color (UPNG) option?</h4>
+              <p class="faq-answer">It is an advanced optimization that shrinks PNG file sizes by limiting the palette to 256 colors. It keeps the image looking sharp while making it much lighter for web use.</p>
+            </div>
+    
+            <div class="faq-item">
+              <h4 class="faq-question">Why can't I upload more than 20 files?</h4>
+              <p class="faq-answer">To ensure **maximum speed** and prevent browser crashes on mobile, we've optimized the batch limit to 20 files per session.</p>
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <footer class="footer-matrix">
+        <div class="matrix-grid">
+            <div class="matrix-column">
+                <h4>JPG Conversions</h4>
+                <a href="https://convertpixels.org/jpg-to-png" class="active">JPG to PNG</a>
+                <a href="https://convertpixels.org/jpg-to-webp">JPG to WEBP</a>
+                
+            </div>
+            <div class="matrix-column">
+                <h4>PNG Conversions</h4>
+                <a href="https://convertpixels.org/png-to-jpg">PNG to JPG</a>
+                <a href="https://convertpixels.org/png-to-webp">PNG to WEBP</a>
+                
+            </div>
+            <div class="matrix-column">
+                <h4>WEBP Conversions</h4>
+                <a href="https://convertpixels.org/webp-to-png">WEBP to PNG</a>
+                <a href="https://convertpixels.org/webp-to-jpg">WEBP to JPG</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Progress Modal -->
+    <div class="progress-modal" id="progressModal" role="dialog" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-content">
+            <h3 id="modalTitle">Converting Files</h3>
+            <div class="progress-stats">
+                <span id="progressText" aria-live="polite">Processing 0 of 0</span>
+                <span id="progressPercent" aria-live="polite">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Conversion progress"></div>
+            </div>
+            <div class="progress-details">
+                <div class="detail-item">
+                    <span>Completed:</span>
+                    <span id="completedCount" aria-live="polite">0</span>
+                </div>
+                <div class="detail-item">
+                    <span>Failed:</span>
+                    <span id="failedCount" aria-live="polite">0</span>
+                </div>
+                <div class="detail-item">
+                    <span>Remaining:</span>
+                    <span id="remainingCount" aria-live="polite">0</span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="cancelConversionBtn" class="btn-cancel">Cancel</button>
+                <button id="downloadAllBtn" class="btn-download">Download All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Container -->
+    <div class="alert-container" id="alertContainer" role="alert" aria-live="assertive"></div>
+
+</body>
+<script src="script.js" defer></script>
+</html>
